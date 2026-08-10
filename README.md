@@ -8,7 +8,7 @@ Este repositório reúne todas as atividades, projetos e desafios realizados ao 
 - [Desafio Prático](modulo-01/desafioPratico/)
 
 ### 🔹 Módulo 2 – Agentes e Automação
-- 🚧 Em construção
+- [Desafio Prático](modulo-02)
 
 ### 🔹 Módulo 3 – Análise de Dados e Inteligência de Negócios com IA
 - 🚧 Em construção
