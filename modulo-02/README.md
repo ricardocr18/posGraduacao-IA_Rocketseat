@@ -46,10 +46,21 @@ modulo-02/
 
 ### Passo 1 — Clone o repositório
 
+Este projeto está dentro do repositório geral da Pós-Graduação. O clone baixa o repositório completo — navegue até a pasta do módulo após clonar:
+
 ```bash
-git clone https://github.com/SEU_USUARIO/posGraduacao-IA_Rocketseat.git
+git clone https://github.com/ricardocr18/posGraduacao-IA_Rocketseat.git
 cd posGraduacao-IA_Rocketseat/modulo-02
 ```
+
+> 💡 **Alternativa — baixar só a pasta modulo-02** (clone esparso):
+> ```bash
+> git clone --no-checkout --depth=1 --filter=blob:none https://github.com/ricardocr18/posGraduacao-IA_Rocketseat.git
+> cd posGraduacao-IA_Rocketseat
+> git sparse-checkout set modulo-02
+> git checkout
+> cd modulo-02
+> ```
 
 ### Passo 2 — Configure as variáveis no docker-compose.yml
 
