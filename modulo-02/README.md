@@ -12,7 +12,7 @@ O usuário envia o nome de uma cidade no formato `Cidade,UF,BR` pelo Telegram e 
 - Entrada: `São Paulo,SP,BR`
 - Saída: `🌤️ A temperatura em São Paulo é de 28°C.`
 
-Exemplo de uso do 🤖 Bot Clima Tempo.
+Exemplo de uso do 🤖 Bot Clima Tempo, depois que foi criado, conforme orientações do projeto.
 
 <img width="591" height="572" alt="Captura de tela 2026-08-10 124805" src="https://github.com/user-attachments/assets/ffbcf769-0451-4651-9554-72e4e99e8c85" />
 
