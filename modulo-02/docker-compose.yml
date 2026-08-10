@@ -1,0 +1,119 @@
+services:
+  n8n:
+    image: n8nio/n8n:1.114.3
+    container_name: n8n-editor-ftr
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    volumes:
+      - n8n-data:/home/node/.n8n
+    environment:
+      GENERIC_TIMEZONE: America/Sao_Paulo
+      TZ: America/Sao_Paulo
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_RUNNERS_ENABLED: "true"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_GIT_NODE_DISABLE_BARE_REPOS: "true"
+      ## API Keys — substitua pelo valor real (não commite a chave real)
+      OPENWEATHER_API_KEY: "SUA_OPENWEATHER_API_KEY_AQUI"
+      ## Postgres
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_DATABASE: postgres
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_USER: postgres
+      DB_POSTGRESDB_PASSWORD: postgres
+      EXECUTIONS_MODE: queue
+      QUEUE_BULL_REDIS_HOST: redis
+      OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS: "true"
+      ## Webhook — substitua pelo seu domínio ngrok
+      WEBHOOK_URL: "https://SEU_DOMINIO.ngrok-free.app"
+    networks:
+      - n8n-ftr
+    depends_on:
+      - postgres
+      - redis
+
+  n8n-worker:
+    image: n8nio/n8n:1.114.3
+    command: worker
+    restart: unless-stopped
+    volumes:
+      - n8n-data:/home/node/.n8n
+    environment:
+      GENERIC_TIMEZONE: America/Sao_Paulo
+      TZ: America/Sao_Paulo
+      N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS: "true"
+      N8N_RUNNERS_ENABLED: "true"
+      N8N_BLOCK_ENV_ACCESS_IN_NODE: "false"
+      N8N_GIT_NODE_DISABLE_BARE_REPOS: "true"
+      ## API Keys — substitua pelo valor real
+      OPENWEATHER_API_KEY: "SUA_OPENWEATHER_API_KEY_AQUI"
+      ## Postgres
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_DATABASE: postgres
+      DB_POSTGRESDB_HOST: postgres
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_USER: postgres
+      DB_POSTGRESDB_PASSWORD: postgres
+      EXECUTIONS_MODE: queue
+      QUEUE_BULL_REDIS_HOST: redis
+      OFFLOAD_MANUAL_EXECUTIONS_TO_WORKERS: "true"
+      ## Webhook
+      WEBHOOK_URL: "https://SEU_DOMINIO.ngrok-free.app"
+    networks:
+      - n8n-ftr
+    depends_on:
+      - postgres
+      - redis
+
+  postgres:
+    image: ankane/pgvector
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+    networks:
+      - n8n-ftr
+
+  redis:
+    image: redis:alpine
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - n8n-ftr
+
+  ngrok:
+    image: ngrok/ngrok:latest
+    restart: unless-stopped
+    ports:
+      - "4040:4040"
+    volumes:
+      - ngrok-data:/etc
+    ## Substitua pelo seu domínio ngrok estático
+    command: http --url=SEU_DOMINIO.ngrok-free.app n8n-editor-ftr:5678
+    environment:
+      ## Substitua pelo seu authtoken do dashboard.ngrok.com
+      NGROK_AUTHTOKEN: "SEU_NGROK_AUTHTOKEN_AQUI"
+    networks:
+      - n8n-ftr
+    depends_on:
+      - n8n
+
+networks:
+  n8n-ftr:
+    driver: bridge
+
+volumes:
+  n8n-data:
+  postgres-data:
+  redis-data:
+  ngrok-data:
