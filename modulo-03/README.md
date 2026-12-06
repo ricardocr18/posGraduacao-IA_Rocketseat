@@ -18,6 +18,7 @@ Notebook Python que lê e valida um arquivo CSV de transações bancárias, agru
 - Identificação de transações suspeitas (acima de R$ 10.000,00)
 - Arquivo `relatorio.json` com o resumo completo da análise
 - Arquivo `grafico.png` com o gráfico de saldo mensal (crédito − débito)
+<img width="700" alt="Gráfico de Saldo Mensal ClearBank" src="https://github.com/user-attachments/assets/2e518b92-eed7-4396-aac7-fa6120fce904" />
 
 ## Requisitos
 
